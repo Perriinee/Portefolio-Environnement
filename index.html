@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perrine Calmettes — Portfolio</title>
+<style>
+  :root{
+    --bg: #FFFFFF;
+    --bg-raised: #F7F8F9;
+    --bg-band: #ECEEF1;
+    --ink: #111315;
+    --ink-soft: #40454A;
+    --ink-faint: #767C82;
+    --line: rgba(17,19,21,0.14);
+
+    --lagoon: #1B5E3F;       /* vert nature (liens, icônes, accents) */
+    --lagoon-deep: #123F2A;  /* vert foncé (hover) */
+    --corail: #C8102E;       /* rouge (touches rares) */
+    --navy: #123F2A;
+    --navy-deep: #0C2E1E;
+    --sky: #D9ECD0;          /* vert clair pour titres sur bandeau */
+    --shadow: 0 1px 2px rgba(17,19,21,0.05), 0 10px 28px -14px rgba(17,19,21,0.16);
+
+    --info: #1B4F72; --info-bg: rgba(27,79,114,0.07);
+    --say: #6A4C93;  --say-bg: rgba(106,76,147,0.07);
+    --warn: #8A5A17; --warn-bg: rgba(184,132,43,0.10);
+    --ban: #C8102E;  --ban-bg: rgba(200,16,46,0.07);
+    --key: #123F2A;  --key-bg: rgba(18,63,42,0.07);
+
+    --font-display: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', 'Roboto Mono', Consolas, monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{max-width:100%;display:block;}
+  a{color:var(--lagoon-deep);}
+  a:focus-visible, button:focus-visible, summary:focus-visible{
+    outline:2px solid var(--lagoon);
+    outline-offset:3px;
+    border-radius:2px;
+  }
+
+  .wrap{max-width:1180px; margin:0 auto; padding:0 40px;}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky; top:0; z-index:40;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav .wrap{display:flex; align-items:center; justify-content:space-between; height:64px;}
+  .brand{
+    font-family:var(--font-display);
+    font-size:1.15rem;
+    font-weight:600;
+    letter-spacing:0.01em;
+    color:var(--ink);
+    text-decoration:none;
+    display:flex; align-items:center; gap:10px;
+  }
+  .brand .mark{
+    width:30px;height:30px;border-radius:50%;
+    border:1.5px solid var(--lagoon);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-mono); font-size:0.68rem; letter-spacing:0.03em;
+    color:var(--lagoon-deep);
+  }
+  .navlinks{display:flex; gap:28px; list-style:none; margin:0; padding:0;}
+  .navlinks a{
+    color:var(--ink-soft); text-decoration:none; font-size:0.88rem;
+    letter-spacing:0.03em; text-transform:uppercase; font-weight:600;
+    padding:6px 2px; border-bottom:1.5px solid transparent;
+    transition:color .15s ease, border-color .15s ease;
+  }
+  .navlinks a:hover{color:var(--lagoon-deep); border-color:var(--lagoon);}
+  .navtoggle{display:none;}
+  .navtoggle-label{display:none;}
+
+  @media (max-width:720px){
+    .navlinks{
+      position:absolute; top:64px; left:0; right:0;
+      flex-direction:column; gap:0;
+      background:var(--bg-raised);
+      border-bottom:1px solid var(--line);
+      max-height:0; overflow:hidden;
+      transition:max-height .25s ease;
+    }
+    .navlinks li{border-top:1px solid var(--line);}
+    .navlinks a{display:block; padding:14px 28px;}
+    .navtoggle:checked ~ .navlinks{max-height:320px;}
+    .navtoggle-label{
+      display:flex; flex-direction:column; gap:4px; cursor:pointer;
+      width:22px; padding:8px;
+    }
+    .navtoggle-label span{height:2px; background:var(--ink); border-radius:1px;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative; padding:0 0 64px;}
+  .hero-banner{width:100%; height:260px; overflow:hidden; position:relative; background:var(--bg-band);}
+  .hero-banner img{width:100%; height:100%; object-fit:cover; object-position:center 45%; display:block;}
+  .hero-banner::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(to bottom, rgba(18,63,42,0) 55%, rgba(18,63,42,0.30) 100%);
+  }
+  .hero-body{
+    display:flex; align-items:flex-start; gap:26px; flex-wrap:wrap;
+    position:relative; z-index:2; padding-top:26px;
+  }
+  .hero-avatar{
+    position:relative; flex-shrink:0;
+    width:132px; height:132px; border-radius:50%;
+    border:5px solid var(--bg); box-shadow:var(--shadow);
+    overflow:hidden; background:var(--bg-raised);
+    margin-top:-92px;
+  }
+  .hero-avatar img{width:100%; height:100%; object-fit:cover; object-position:center 22%; display:block;}
+  .hero-text{flex:1 1 320px; min-width:0; padding-bottom:6px;}
+  @media (max-width:600px){
+    .hero-banner{height:190px;}
+    .hero-body{flex-direction:column; gap:16px; padding-top:20px;}
+    .hero-avatar{width:104px; height:104px; margin-top:-70px;}
+  }
+
+  .eyebrow{
+    font-family:var(--font-mono); font-size:0.78rem; letter-spacing:0.08em;
+    text-transform:uppercase; color:var(--lagoon-deep); margin:0 0 14px;
+  }
+  .hero h1{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:clamp(2.3rem, 4.6vw + 1rem, 3.7rem);
+    line-height:1.06;
+    margin:0 0 16px;
+    text-wrap:balance;
+    color:var(--ink);
+  }
+  .hero .role{
+    font-size:clamp(1.05rem, 1.4vw + 0.6rem, 1.3rem);
+    color:var(--ink-soft);
+    margin:0 0 22px;
+    max-width:66ch;
+    text-wrap:balance;
+  }
+  .badge{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--bg-raised); border:1px solid var(--line);
+    padding:7px 14px; border-radius:100px;
+    font-size:0.82rem; color:var(--ink-soft);
+    margin-bottom:28px;
+  }
+  .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--corail);}
+
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:12px 20px; border-radius:6px;
+    font-size:0.92rem; font-weight:600; text-decoration:none;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn-primary{background:var(--lagoon-deep); color:#F4FAF8; box-shadow:var(--shadow);}
+  .btn-primary:hover{transform:translateY(-1px);}
+  .btn-ghost{background:transparent; color:var(--ink); border:1px solid var(--line);}
+  .btn-ghost:hover{border-color:var(--lagoon);}
+
+  /* ---------- PHOTO DIVIDER ---------- */
+  .divider-photo{width:100%; height:220px; overflow:hidden;}
+  .divider-photo img{width:100%; height:100%; object-fit:cover; object-position:center 55%; display:block;}
+  @media (max-width:600px){ .divider-photo{height:150px;} }
+
+  /* ---------- SECTION shell ---------- */
+  section{padding:56px 0;}
+  .section-head{margin-bottom:32px;}
+  .section-num{
+    font-family:var(--font-mono); font-size:0.78rem; color:var(--ink-faint);
+    letter-spacing:0.08em; display:block; margin-bottom:8px;
+  }
+  h2{
+    font-family:var(--font-display); font-weight:600;
+    font-size:clamp(1.3rem, 1.7vw + 0.8rem, 1.7rem);
+    margin:0; text-wrap:balance;
+    display:inline-block;
+    background:var(--navy); color:var(--sky);
+    padding:9px 20px; border-radius:3px;
+  }
+  .lede{color:var(--ink-soft); max-width:88ch; margin:12px 0 0;}
+
+  .divider{
+    height:1px; background:
+      repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 12px);
+    margin:0;
+  }
+
+  /* ---------- STRIPES ---------- */
+  .stripes{
+    height:14px;
+    background:repeating-linear-gradient(
+      to bottom, var(--navy) 0 4px, var(--bg) 4px 10px
+    );
+  }
+  .stripes--thin{height:8px;}
+
+  /* ---------- ABOUT ---------- */
+  .about-stack{display:flex; flex-direction:column; gap:30px;}
+  .about-text p{margin:0 0 14px; color:var(--ink-soft); max-width:92ch;}
+  .about-text p strong{color:var(--ink);}
+  .facts{
+    list-style:none; margin:0; padding:20px 0; gap:20px;
+    display:grid; grid-template-columns:repeat(4,1fr);
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  }
+  @media (max-width:700px){ .facts{grid-template-columns:repeat(2,1fr);} }
+  .facts li{
+    display:flex; flex-direction:column; gap:6px;
+    font-size:0.92rem;
+  }
+  .facts .k{color:var(--ink-faint); font-family:var(--font-mono); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em;}
+  .facts .v{color:var(--ink); font-weight:600;}
+
+  /* ---------- FEATURED EXPERIENCE ---------- */
+  .feature-card{
+    background:var(--bg-raised); border:1px solid var(--line); border-radius:10px;
+    padding:36px; box-shadow:var(--shadow);
+  }
+  .feature-card + .feature-card{margin-top:28px;}
+  @media (max-width:600px){ .feature-card{padding:24px;} }
+  .feature-top{display:flex; justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap; margin-bottom:6px;}
+  .feature-title{font-family:var(--font-display); font-weight:600; font-size:1.4rem; margin:0;}
+  .feature-org{color:var(--lagoon-deep); font-weight:600; margin:2px 0 0;}
+  .tag-live{
+    display:inline-flex; align-items:center; gap:6px;
+    background:color-mix(in srgb, var(--corail) 14%, transparent);
+    color:var(--corail); border-radius:100px; padding:5px 12px;
+    font-size:0.76rem; font-weight:700; letter-spacing:0.04em; text-transform:uppercase;
+    white-space:nowrap;
+  }
+  .tag-live .dot{width:6px;height:6px;border-radius:50%;background:var(--corail);}
+  .tag-done{
+    display:inline-flex; align-items:center; gap:6px;
+    background:var(--bg-band);
+    color:var(--ink-soft); border-radius:100px; padding:5px 12px;
+    font-size:0.76rem; font-weight:700; letter-spacing:0.04em; text-transform:uppercase;
+    white-space:nowrap;
+  }
+  .feature-meta{
+    font-family:var(--font-mono); font-size:0.8rem; color:var(--ink-faint);
+    margin:10px 0 22px; font-variant-numeric:tabular-nums;
+  }
+
+  .feature-card h4{
+    font-size:0.78rem; text-transform:uppercase; letter-spacing:0.07em;
+    color:var(--ink-faint); margin:26px 0 10px;
+  }
+  .feature-card h4:first-of-type{margin-top:0;}
+  .feature-card p{color:var(--ink-soft); margin:0 0 10px; max-width:96ch;}
+  .feature-card ul{margin:0; padding-left:1.15em; color:var(--ink-soft);}
+  .feature-card ul li{margin-bottom:6px;}
+  .two-col-list{columns:2; column-gap:28px;}
+  @media (max-width:560px){ .two-col-list{columns:1;} }
+
+  .diag-layout{display:flex; gap:32px; align-items:flex-start;}
+  .diag-text{flex:1 1 auto; min-width:0;}
+  .diag-text p:first-child{margin-top:0;}
+  .territory-map{
+    flex:0 0 168px; margin:0; align-self:center;
+  }
+  .territory-map svg{width:100%; height:auto; overflow:visible;}
+  .territory-map figcaption{
+    font-family:var(--font-mono); font-size:0.68rem; color:var(--ink-faint);
+    text-align:center; margin-top:10px; line-height:1.4;
+  }
+  .map-pt circle{fill:var(--lagoon-deep);}
+  .map-pt text{
+    font-family:var(--font-mono); font-size:8px; fill:var(--ink-soft);
+    dominant-baseline:middle;
+  }
+  .map-pt--here circle{fill:var(--corail);}
+  .map-pt--here text{fill:var(--corail); font-weight:700;}
+  .map-tag{font-family:var(--font-mono); font-size:7.5px; fill:var(--ink-faint); letter-spacing:0.04em;}
+  .map-tag--fr, .map-tag--es{font-weight:700; fill:var(--ink-faint);}
+  @media (max-width:640px){
+    .diag-layout{flex-direction:column; align-items:center;}
+    .territory-map{flex:0 0 auto; width:150px;}
+  }
+
+  .inline-photo{
+    flex:0 0 220px; margin:0; align-self:stretch; border-radius:8px; overflow:hidden;
+  }
+  .inline-photo img{width:100%; height:100%; object-fit:cover; display:block;}
+  .inline-photo figcaption{
+    font-family:var(--font-mono); font-size:0.68rem; color:var(--ink-faint);
+    text-align:center; margin-top:10px; line-height:1.4;
+  }
+  @media (max-width:640px){ .inline-photo{flex:0 0 auto; width:100%; height:180px;} }
+
+  /* ---------- TIMELINE ---------- */
+  .timeline{border-left:1px solid var(--line); margin-left:6px; padding-left:0;}
+  .tl-item{
+    position:relative; list-style:none; padding:0 0 0 30px; margin-bottom:4px;
+  }
+  .tl-item::before{
+    content:""; position:absolute; left:-5.5px; top:26px;
+    width:9px; height:9px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--lagoon);
+  }
+  details{
+    border-bottom:1px solid var(--line);
+    padding:20px 0;
+  }
+  details[open]{padding-bottom:26px;}
+  summary{
+    cursor:pointer; list-style:none; display:flex; align-items:baseline;
+    justify-content:space-between; gap:16px; flex-wrap:wrap;
+  }
+  summary::-webkit-details-marker{display:none;}
+  .tl-head-left{display:flex; flex-direction:column; gap:2px;}
+  .tl-title{font-family:var(--font-display); font-size:1.1rem; font-weight:600; color:var(--ink);}
+  .tl-org{color:var(--lagoon-deep); font-size:0.88rem; font-weight:600;}
+  .tl-meta{
+    font-family:var(--font-mono); font-size:0.76rem; color:var(--ink-faint);
+    text-align:right; white-space:nowrap; display:flex; align-items:center; gap:8px;
+  }
+  .tl-chevron{
+    display:inline-block; width:9px; height:9px;
+    border-right:1.5px solid var(--ink-faint); border-bottom:1.5px solid var(--ink-faint);
+    transform:rotate(45deg); transition:transform .18s ease;
+  }
+  details[open] .tl-chevron{transform:rotate(-135deg);}
+  .tl-body{margin-top:16px; color:var(--ink-soft);}
+  .tl-body p{margin:0 0 10px; max-width:74ch;}
+  .tl-body ul{margin:0 0 12px; padding-left:1.1em;}
+  .tl-body ul li{margin-bottom:5px;}
+  .tl-skills{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;}
+  .chip{
+    font-size:0.76rem; font-family:var(--font-mono);
+    border:1px solid var(--line); border-radius:100px;
+    padding:4px 11px; color:var(--ink-soft); background:var(--bg-raised);
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skill-groups{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+  @media (max-width:700px){ .skill-groups{grid-template-columns:1fr;} }
+  .skill-group{
+    background:var(--bg-raised); border:1px solid var(--line); border-radius:10px; padding:22px 24px;
+  }
+  .skill-group h3{
+    font-family:var(--font-mono); font-size:0.78rem; text-transform:uppercase;
+    letter-spacing:0.06em; color:var(--lagoon-deep); margin:0 0 14px;
+  }
+  .skill-group .chip{background:var(--bg);}
+
+  /* ---------- CONTACT ---------- */
+  .contact-card{
+    background:var(--navy); color:#fff;
+    border-radius:10px; padding:44px 40px;
+    display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap;
+  }
+  .contact-card h2{background:none; padding:0; color:var(--sky); display:block;}
+  .contact-card .lede{color:color-mix(in srgb, var(--bg) 70%, transparent);}
+  .contact-links{display:flex; flex-direction:column; gap:10px; align-items:flex-start;}
+  .contact-links a{
+    color:var(--bg); text-decoration:none; font-weight:600; font-size:1.02rem;
+    border-bottom:1.5px solid color-mix(in srgb, var(--bg) 35%, transparent);
+    padding-bottom:2px; transition:border-color .15s ease;
+  }
+  .contact-links a:hover{border-color:var(--bg);}
+  .contact-links span{
+    font-family:var(--font-mono); font-size:0.72rem; text-transform:uppercase;
+    letter-spacing:0.06em; color:color-mix(in srgb, var(--bg) 55%, transparent);
+  }
+
+  footer.legend{
+    padding:28px 0 48px; text-align:center;
+    font-family:var(--font-mono); font-size:0.74rem; color:var(--ink-faint);
+    letter-spacing:0.03em;
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" class="brand"><span class="mark">PC</span>Perrine Calmettes</a>
+    <input type="checkbox" id="navtoggle" class="navtoggle">
+    <label for="navtoggle" class="navtoggle-label"><span></span><span></span><span></span></label>
+    <ul class="navlinks">
+      <li><a href="#apropos">À propos</a></li>
+      <li><a href="#experience">Expérience</a></li>
+      <li><a href="#parcours">Parcours</a></li>
+      <li><a href="#competences">Compétences</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-banner"><img src="images/banniere.jpg" alt="Arbre isolé dans les hautes herbes"></div>
+    <div class="wrap">
+      <div class="hero-body">
+        <div class="hero-avatar">
+          <img src="images/portrait.jpg" alt="Portrait de Perrine Calmettes">
+        </div>
+        <div class="hero-text">
+          <p class="eyebrow">Portfolio — Sciences du vivant</p>
+          <h1>Perrine&nbsp;Calmettes</h1>
+          <p class="role">Étudiante ingénieure en 4<sup>e</sup> année à l'École d'Ingénieurs de Purpan, engagée pour la sensibilisation et la conservation de l'environnement.</p>
+          <div class="badge"><span class="dot"></span>En recherche d'une alternance — milieu naturel</div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#experience">Voir mon expérience environnementale</a>
+            <a class="btn btn-ghost" href="#contact">Me contacter</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="stripes" aria-hidden="true"></div>
+  </section>
+
+  <div class="wrap"><div class="divider"></div></div>
+
+  <section id="apropos">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">01 — Profil</span>
+        <h2>À propos</h2>
+      </div>
+      <div class="about-stack">
+        <ul class="facts">
+          <li><span class="k">Formation</span><span class="v">École d'Ingénieurs de Purpan<br>Sciences du Vivant — 4<sup>e</sup> année</span></li>
+          <li><span class="k">Zone</span><span class="v">Toulouse 31 · Banyuls-sur-Mer 66</span></li>
+          <li><span class="k">Terrain</span><span class="v">France · Île Maurice</span></li>
+          <li><span class="k">Recherche</span><span class="v">Alternance — milieu naturel</span></li>
+        </ul>
+        <div class="about-text">
+          <p>Au fil de mes expériences, une même ligne directrice s'est imposée. Comprendre le vivant pour mieux le préserver. En <strong>4<sup>e</sup> année à l'École d'Ingénieurs de Purpan</strong>, j'ai orienté mes stages vers la conservation des espaces naturels et la médiation scientifique.</p>
+          <p>Mon stage actuel à l'Office de Tourisme Intercommunal Pyrénées-Méditerranée m'a permis de monter un dossier sur la préservation des espaces naturels du territoire, et mon stage à Ebony Forest, à l'Île Maurice, m'a plongée au cœur de la restauration écologique. Je cherche aujourd'hui une <strong>alternance</strong> qui poursuit ce fil, entre terrain, sensibilisation et gestion de projet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="divider"></div></div>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">02 — Expériences phares</span>
+        <h2>Sensibilisation environnementale &amp; conservation des espaces naturels</h2>
+        <p class="lede">Deux missions de terrain qui m'ont permis d'allier diagnostic, sensibilisation du public et action concrète pour la préservation du vivant, en France comme à l'Île Maurice.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-top">
+          <div>
+            <p class="feature-title">Chargée de projet — Sensibilisation environnementale et ingénierie pédagogique</p>
+            <p class="feature-org">Office de Tourisme Intercommunal Pyrénées-Méditerranée</p>
+          </div>
+          <span class="tag-live"><span class="dot"></span>En cours</span>
+        </div>
+        <p class="feature-meta">MAI 2026 → AUJOURD'HUI &nbsp;·&nbsp; CERBÈRE, PYRÉNÉES-ORIENTALES</p>
+
+        <h4>Contexte</h4>
+        <p>Dans le cadre de ma 3<sup>e</sup> année à Purpan, j'ai intégré l'Office de Tourisme afin de participer à l'intégration des enjeux environnementaux dans le conseil en séjour, en lien direct avec les gestionnaires d'espaces naturels protégés du territoire.</p>
+
+        <h4>Diagnostic de terrain</h4>
+        <div class="diag-layout">
+          <div class="diag-text">
+            <p>J'ai conçu un questionnaire destiné aux conseillers en séjour des offices de Cerbère, Banyuls-sur-Mer, Collioure et Argelès-sur-Mer pour évaluer leurs connaissances des réglementations et enjeux environnementaux, complété par des entretiens avec les acteurs du territoire :</p>
+            <ul>
+              <li>Réserve Naturelle Marine de Cerbère‑Banyuls</li>
+              <li>Parc naturel marin du Golfe du Lion</li>
+              <li>Association Nautique de Cerbère</li>
+              <li>Gestionnaires d'espaces naturels</li>
+            </ul>
+            <p>Ces échanges m'ont permis de construire un état des lieux fiable des besoins du territoire et d'identifier les difficultés rencontrées par les équipes d'accueil face aux enjeux de préservation.</p>
+          </div>
+          <figure class="territory-map" aria-hidden="true">
+            <svg viewBox="0 0 240 300" xmlns="http://www.w3.org/2000/svg">
+              <path d="M180,10 C170,35 162,55 158,72 C150,95 146,105 148,120 C138,140 130,155 126,172 C118,192 112,205 110,220 C102,232 97,240 95,248 C90,258 91,268 88,276 C82,288 76,295 72,300 L240,300 L240,10 Z" fill="var(--lagoon)" opacity="0.10"/>
+              <path d="M180,10 C170,35 162,55 158,72 C150,95 146,105 148,120 C138,140 130,155 126,172 C118,192 112,205 110,220 C102,232 97,240 95,248 C90,258 91,268 88,276 C82,288 76,295 72,300" fill="none" stroke="var(--ink-faint)" stroke-width="1.4"/>
+              <ellipse cx="120" cy="196" rx="32" ry="44" fill="var(--corail)" opacity="0.16"/>
+              <text x="120" y="146" text-anchor="middle" class="map-tag">Réserve naturelle</text>
+              <line x1="93" y1="228" x2="122" y2="214" stroke="var(--ink-faint)" stroke-width="1" stroke-dasharray="3 3"/>
+              <text x="126" y="210" class="map-tag map-tag--fr">FR</text>
+              <text x="90" y="238" class="map-tag map-tag--es">ES</text>
+
+              <g class="map-pt"><circle cx="180" cy="10" r="3.2"/><text x="168" y="8" text-anchor="end">Argelès-sur-Mer</text></g>
+              <g class="map-pt"><circle cx="158" cy="72" r="3.2"/><text x="146" y="70" text-anchor="end">Collioure</text></g>
+              <g class="map-pt"><circle cx="148" cy="120" r="3.2"/><text x="136" y="118" text-anchor="end">Port-Vendres</text></g>
+              <g class="map-pt"><circle cx="126" cy="172" r="3.2"/><text x="114" y="170" text-anchor="end">Banyuls-sur-Mer</text></g>
+              <g class="map-pt map-pt--here"><circle cx="110" cy="220" r="4"/><text x="98" y="218" text-anchor="end">Cerbère</text></g>
+              <g class="map-pt"><circle cx="95" cy="248" r="3.2"/><text x="83" y="253" text-anchor="end">Portbou</text></g>
+              <g class="map-pt"><circle cx="88" cy="276" r="3.2"/><text x="76" y="281" text-anchor="end">Colera</text></g>
+              <g class="map-pt"><circle cx="72" cy="300" r="0"/></g>
+            </svg>
+            <figcaption>Carte schématique du territoire couvert par le diagnostic — non à l'échelle</figcaption>
+          </figure>
+        </div>
+
+        <h4>Outils &amp; contenus créés</h4>
+        <ul>
+          <li>Une fiche de référence regroupant les réglementations françaises et espagnoles des espaces naturels</li>
+          <li>Un guide pratique sur la Réserve Naturelle Marine de Cerbère‑Banyuls</li>
+          <li>Des contenus web pour le site de l'Office de Tourisme</li>
+          <li>Des vidéos de formation interne à destination des conseillers en séjour</li>
+          <li>Des capsules vidéo Instagram de vulgarisation scientifique à destination du grand public et des touristes</li>
+          <li>Une session de formation interne présentée aux équipes d'accueil, structurée en 6 modules thématiques (espaces protégés &amp; espèces à préserver, bonnes pratiques de découverte du territoire, gestion des activités de pleine nature, cadre réglementaire local et transfrontalier)</li>
+        </ul>
+
+        <h4>Accueil du public, au quotidien</h4>
+        <p>Randonnée, activités de pleine nature, réglementation locale, découverte des espaces naturels protégés, bonnes pratiques environnementales.</p>
+
+        <h4>Compétences développées</h4>
+        <div class="two-col-list">
+          <ul>
+            <li>Diagnostic territorial</li>
+            <li>Analyse de données qual. &amp; quant.</li>
+            <li>Sensibilisation environnementale</li>
+            <li>Communication scientifique</li>
+            <li>Médiation grand public</li>
+            <li>Gestion de projet</li>
+            <li>Coordination partenaires institutionnels</li>
+            <li>Ingénierie pédagogique</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-top">
+          <div>
+            <p class="feature-title">Stage en gestion des espaces naturels &amp; restauration écologique</p>
+            <p class="feature-org">Ebony Forest</p>
+          </div>
+          <span class="tag-done">Terminé</span>
+        </div>
+        <p class="feature-meta">JUILLET → SEPTEMBRE 2025 &nbsp;·&nbsp; ÎLE MAURICE</p>
+
+        <div class="diag-layout">
+          <div class="diag-text">
+            <h4>Contexte</h4>
+            <p>Trois mois au sein d'une réserve naturelle mauricienne engagée dans la restauration des forêts indigènes et la conservation d'espèces endémiques, au sein d'une équipe de terrain internationale.</p>
+
+            <h4>Restauration écologique</h4>
+            <p>Plantation d'espèces indigènes, entretien des jeunes plants, suivi de la régénération naturelle, observation de la dynamique forestière.</p>
+
+            <h4>Lutte contre les espèces invasives</h4>
+            <p>Installation, entretien et réapprovisionnement de pièges GoodNature A18/A24, suivi des systèmes CO₂, analyse des résultats de piégeage.</p>
+
+            <h4>Suivi de la biodiversité</h4>
+            <p>Pièges photographiques, suivi des oiseaux endémiques, recherche de nids, observation de la faune sauvage, saisie et analyse des données de terrain.</p>
+          </div>
+          <figure class="inline-photo">
+            <img src="images/ile-maurice.jpg" alt="Paysage rocheux au crépuscule">
+          </figure>
+        </div>
+
+        <h4>Compétences développées</h4>
+        <div class="two-col-list">
+          <ul>
+            <li>Écologie de terrain</li>
+            <li>Conservation des espèces</li>
+            <li>Gestion des espèces invasives</li>
+            <li>Monitoring de la biodiversité</li>
+            <li>Analyse de données de terrain</li>
+            <li>Travail en équipe internationale</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stripes stripes--thin" aria-hidden="true"></div>
+  <figure class="divider-photo">
+    <img src="images/scarabee-1.jpg" alt="Chrysomèle irisée en gros plan">
+  </figure>
+  <div class="stripes stripes--thin" aria-hidden="true"></div>
+
+  <section id="parcours">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">03 — Parcours</span>
+        <h2>Autres expériences de terrain</h2>
+        <p class="lede">Du refuge animalier à l'exploitation agricole, un parcours construit stage après stage autour du vivant. Cliquez sur une expérience pour la détailler.</p>
+      </div>
+
+      <ul class="timeline">
+
+        <li class="tl-item">
+        <details>
+          <summary>
+            <div class="tl-head-left">
+              <span class="tl-title">Stage en exploitation agricole</span>
+              <span class="tl-org">Les Cocottes d'Amélie</span>
+            </div>
+            <span class="tl-meta">JUIN – SEPT 2024 · ARDIZAS <span class="tl-chevron"></span></span>
+          </summary>
+          <div class="tl-body">
+            <p>Quatre mois dans une exploitation familiale de production biologique d'œufs, pour comprendre le fonctionnement concret d'une exploitation et ses enjeux économiques.</p>
+            <p>Nourrissage, surveillance sanitaire, ramassage et calibrage des œufs, préparation des commandes, entretien des installations, renouvellement du cheptel, logistique des livraisons. Gestion quasi autonome de l'exploitation pendant trois semaines, vente directe, marchés, distributions AMAP et livraisons Biocoop.</p>
+            <div class="tl-skills">
+              <span class="chip">Élevage biologique</span>
+              <span class="chip">Autonomie</span>
+              <span class="chip">Vente directe</span>
+              <span class="chip">Gestion logistique</span>
+              <span class="chip">Économie agricole</span>
+            </div>
+          </div>
+        </details>
+        </li>
+
+        <li class="tl-item">
+        <details>
+          <summary>
+            <div class="tl-head-left">
+              <span class="tl-title">Bénévolat en refuge animalier</span>
+              <span class="tl-org">Association Inaya</span>
+            </div>
+            <span class="tl-meta">2023 <span class="tl-chevron"></span></span>
+          </summary>
+          <div class="tl-body">
+            <p>Engagement bénévole auprès d'un refuge accueillant des espèces domestiques et de ferme : nourrissage, nettoyage, soins quotidiens.</p>
+            <p>Participation aux journées d'adoption, aux actions de sensibilisation du public, et à la communication numérique de l'association pour améliorer la visibilité des animaux proposés à l'adoption.</p>
+            <div class="tl-skills">
+              <span class="chip">Bien-être animal</span>
+              <span class="chip">Travail associatif</span>
+              <span class="chip">Sensibilisation</span>
+              <span class="chip">Esprit d'équipe</span>
+            </div>
+          </div>
+        </details>
+        </li>
+
+        <li class="tl-item">
+        <details>
+          <summary>
+            <div class="tl-head-left">
+              <span class="tl-title">Stage en service animaux exotiques</span>
+              <span class="tl-org">L'Oustal</span>
+            </div>
+            <span class="tl-meta">2023 <span class="tl-chevron"></span></span>
+          </summary>
+          <div class="tl-body">
+            <p>Découverte de la prise en charge d'animaux exotiques : accueil des animaux, nourrissage, soins quotidiens, entretien des installations, application des protocoles sanitaires.</p>
+          </div>
+        </details>
+        </li>
+
+        <li class="tl-item">
+        <details>
+          <summary>
+            <div class="tl-head-left">
+              <span class="tl-title">Stage en service NAC et faune sauvage</span>
+              <span class="tl-org">École Nationale Vétérinaire de Toulouse</span>
+            </div>
+            <span class="tl-meta">JUIN 2021 <span class="tl-chevron"></span></span>
+          </summary>
+          <div class="tl-body">
+            <p>Première immersion dans un établissement vétérinaire spécialisé en nouveaux animaux de compagnie et en faune sauvage : suivi des animaux, participation aux soins, assistance lors de prélèvements, participation aux enseignements, application des protocoles sanitaires.</p>
+          </div>
+        </details>
+        </li>
+
+        <li class="tl-item">
+        <details>
+          <summary>
+            <div class="tl-head-left">
+              <span class="tl-title">Stage d'observation en clinique vétérinaire</span>
+              <span class="tl-org">Clinique Vétérinaire Clémenceau</span>
+            </div>
+            <span class="tl-meta">MARS 2020 <span class="tl-chevron"></span></span>
+          </summary>
+          <div class="tl-body">
+            <p>Première expérience professionnelle, à l'origine de mon intérêt pour les sciences du vivant : accueil des animaux, accompagnement des vétérinaires, participation aux soins, observations en laboratoire, entretien des locaux et du matériel.</p>
+          </div>
+        </details>
+        </li>
+
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <figure class="modules-photo" style="margin:14px 0 0; border-radius:8px; overflow:hidden; height:220px;">
+      <img src="images/scarabee-2.jpg" alt="Chrysomèle orangée en gros plan sur une tige" style="width:100%; height:100%; object-fit:cover; object-position:center 40%; display:block;">
+    </figure>
+  </div>
+
+  <section id="competences">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">04 — Compétences</span>
+        <h2>Ce que j'apporte sur le terrain</h2>
+      </div>
+      <div class="skill-groups">
+        <div class="skill-group">
+          <h3>Sciences &amp; milieu naturel</h3>
+          <div class="tl-skills">
+            <span class="chip">Diagnostic territorial</span>
+            <span class="chip">Écologie de terrain</span>
+            <span class="chip">Conservation des espèces</span>
+            <span class="chip">Espèces invasives</span>
+            <span class="chip">Monitoring biodiversité</span>
+            <span class="chip">Analyse de données</span>
+            <span class="chip">Tourisme durable</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Sensibilisation &amp; communication</h3>
+          <div class="tl-skills">
+            <span class="chip">Vulgarisation scientifique</span>
+            <span class="chip">Création de contenu vidéo</span>
+            <span class="chip">Médiation grand public</span>
+            <span class="chip">Communication scientifique</span>
+            <span class="chip">Formation d'équipes</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Gestion de projet</h3>
+          <div class="tl-skills">
+            <span class="chip">Gestion de projet</span>
+            <span class="chip">Coordination partenaires</span>
+            <span class="chip">Travail en équipe internationale</span>
+            <span class="chip">Autonomie</span>
+            <span class="chip">Organisation</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Terrain &amp; pratique</h3>
+          <div class="tl-skills">
+            <span class="chip">Bien-être animal</span>
+            <span class="chip">Élevage biologique</span>
+            <span class="chip">Relation client</span>
+            <span class="chip">Vente directe</span>
+            <span class="chip">Adaptation terrain tropical</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="divider"></div></div>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-card">
+        <div>
+          <h2>Discutons de votre alternance</h2>
+          <p class="lede">Basée dans les Pyrénées-Orientales, mobile pour un poste lié à la conservation des espaces naturels, à la sensibilisation environnementale ou à la gestion de la biodiversité.</p>
+        </div>
+        <div class="contact-links">
+          <div>
+            <span>Email</span><br>
+            <a href="mailto:Perrine.calmettes@etudiants.purpan.fr">Perrine.calmettes@etudiants.purpan.fr</a>
+          </div>
+          <div>
+            <span>LinkedIn</span><br>
+            <a href="https://www.linkedin.com/in/perrine-calmettes-462315399" target="_blank" rel="noopener">linkedin.com/in/perrine-calmettes</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="stripes stripes--thin" aria-hidden="true"></div>
+<footer class="legend">
+  Perrine Calmettes · École d'Ingénieurs de Purpan · Sciences du Vivant
+</footer>
+
+</body>
+</html>
